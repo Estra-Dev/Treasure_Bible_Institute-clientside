@@ -7,6 +7,8 @@ import { ClerkProvider } from "@clerk/clerk-react";
 
 const clerkPubKey = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 
+console.log(import.meta.env.VITE_CLERK_PUBLISHABLE_KEY);
+
 createRoot(document.getElementById("root")).render(
   <StrictMode>
     <ClerkProvider publishableKey={clerkPubKey}>
