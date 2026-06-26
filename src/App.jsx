@@ -12,7 +12,7 @@ import Students from "./pages/admin/Students";
 import AdminRoute from "./components/AdminRoute";
 import Profile from "./pages/student/Profile";
 import StudentDetails from "./pages/admin/StudentDetails";
-import AdminDashboard from "./pages/admin/adminDashboard";
+import AdminDashboard from "./pages/admin/AdminDashboard";
 import EditProfile from "./pages/student/EditProfile";
 import Footer from "./components/Footer";
 import AdmissionLetter from "./pages/student/AdmissionLetter";
