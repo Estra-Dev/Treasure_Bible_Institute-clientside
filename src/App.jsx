@@ -6,7 +6,7 @@ import SignInPage from "./pages/auth/SignInPage";
 import SignUpPage from "./pages/auth/SignUpPage";
 import Dashboard from "./pages/student/Dashboard";
 import RegisterStudents from "./pages/student/RegisterStudents";
-import Navbar from "./components/NavBar";
+import Navbar from "./components/Navbar";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Students from "./pages/admin/Students";
 import AdminRoute from "./components/AdminRoute";
