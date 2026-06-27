@@ -1,7 +1,10 @@
 import { useAuth, useUser } from "@clerk/clerk-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { syncedUser } from "../services/userService";
+import gsap from "gsap";
+import { useGSAP } from "@gsap/react";
+import useReveal from "../hook/useReveal";
 
 const features = [
   "Biblical Foundation",
@@ -41,6 +44,16 @@ const Home = () => {
   const { user } = useUser();
   const [, setDbUser] = useState(null);
 
+  const titleRef = useRef();
+  const descriptionRef = useRef();
+  const imageRef = useRef();
+  const applyRef = useRef();
+  const learnRef = useRef();
+
+  const whyChooseUs = useReveal();
+  const ourProgram = useReveal();
+  const cta = useReveal();
+
   useEffect(() => {
     const syncCurrentUser = async () => {
       try {
@@ -64,37 +77,88 @@ const Home = () => {
     }
   }, [user, getToken]);
 
+  useGSAP(() => {
+    gsap.from(titleRef.current, {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+    });
+
+    gsap.from(descriptionRef.current, {
+      y: 50,
+      opacity: 0,
+      duration: 1,
+      delay: 0.4,
+    });
+
+    gsap.from(imageRef.current, {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      delay: 0.2,
+    });
+    gsap.from(applyRef.current, {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      delay: 0.2,
+    });
+    gsap.from(learnRef.current, {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      delay: 0.4,
+    });
+  });
+
   return (
     <>
-      <section className="min-h-[85vh] flex items-center">
+      <section className="min-h-[90vh] py-6 flex items-center">
         <div className="max-w-6xl mx-auto px-6">
-          <h1 className="text-6xl font-bold mb-6">
-            Deepen Your Knowledge of
-            <br />
-            God's Word Join our Bible School today.
-          </h1>
+          <div className=" w-full md:flex justify-center gap-6 items-center">
+            <div className="md:w-[70%]">
+              <h1 className="text-6xl font-bold mb-6" ref={titleRef}>
+                Deepen Your Knowledge of
+                <br />
+                God's Word Join our Bible School today.
+              </h1>
 
-          <p className="text-lg text-gray-600 mb-8">
-            Join our Bible School today and prepare for a life of ministry,
-            leadership, and spiritual growth.
-          </p>
+              <p className="text-lg text-gray-600 mb-8" ref={descriptionRef}>
+                Join our Bible School today and prepare for a life of ministry,
+                leadership, and spiritual growth.
+              </p>
+            </div>
+            <div className="md:w-[90%]">
+              <img
+                ref={imageRef}
+                src="/study.png"
+                alt="hero-image"
+                className="w-full md:rounded-b-full"
+              />
+            </div>
+          </div>
 
           <div className="mt-8 flex justify-center gap-4">
             <Link
               to="/student-registration"
               className="bg-black text-white px-6 py-3 rounded-lg"
+              ref={applyRef}
             >
               Apply Now
             </Link>
 
-            <Link to="/about" className="border px-6 py-3 rounded-lg">
+            <Link
+              to="/about"
+              className="border px-6 py-3 rounded-lg"
+              ref={learnRef}
+            >
               Learn More
             </Link>
           </div>
         </div>
         <div className=""></div>
       </section>
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gray-50" ref={whyChooseUs}>
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-4xl font-bold text-center mb-12">
             Why Choose Us
@@ -109,7 +173,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="py-20">
+      <section className="py-20" ref={ourProgram}>
         <div className="max-w-6xl mx-auto px-6">
           <h2 className="text-4xl font-bold text-center mb-12">Our Programs</h2>
 
@@ -124,7 +188,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="py-24 bg-black text-white">
+      <section className="py-24 bg-black text-white" ref={cta}>
         <div className="text-center">
           <h2 className="text-4xl font-bold">Ready to Begin Your Journey?</h2>
 
